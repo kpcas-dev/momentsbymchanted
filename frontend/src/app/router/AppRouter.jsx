@@ -17,6 +17,7 @@ import { PromoPage } from "../../features/promos/pages/PromoPage";
 import { InventoryPage } from "../../features/inventory/pages/InventoryPage";
 import { PaymentMethodsPage } from "../../features/payments/pages/PaymentMethodsPage";
 import { OrdersPage } from "../../features/orders/pages/OrdersPage";
+import { UsersPage } from "../../features/users/pages/UsersPage";
 function Protected() {
   const { user } = useAuth();
   return user ? <Outlet /> : <Navigate to="/login" replace />;
@@ -79,14 +80,6 @@ const resourceRoutes = [
     "Generate report",
   ],
   [
-    "/users",
-    "users",
-    "Users",
-    "Internal access and role assignments.",
-    ["full_name", "email", "role", "is_active"],
-    "Add user",
-  ],
-  [
     "/settings",
     "settings",
     "Settings",
@@ -105,6 +98,7 @@ export function AppRouter() {
             <Route index element={<DashboardPage />} />
             <Route path="pos" element={<PosPage />} />
             <Route path="orders" element={<OrdersPage />} />
+            <Route path="users" element={<UsersPage />} />
             <Route path="turnovers" element={<TurnoverApprovalsPage />} />
             <Route path="packages" element={<PackagesPage />} />
             <Route path="promos" element={<PromoPage />} />

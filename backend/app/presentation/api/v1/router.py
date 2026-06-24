@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from app.presentation.api.v1.routes import auth, bills, dashboard, orders, packages, pos, promos, reports, resources, shifts, turnovers, uploads
+from app.presentation.api.v1.routes import auth, bills, dashboard, orders, packages, pos, promos, reports, resources, shifts, turnovers, uploads, users
 
 api_router = APIRouter()
 api_router.include_router(auth.router)
@@ -13,4 +13,5 @@ api_router.include_router(uploads.router)
 api_router.include_router(bills.router)
 api_router.include_router(packages.router)
 api_router.include_router(reports.router)
+api_router.include_router(users.router)
 api_router.include_router(resources.router)

@@ -2,10 +2,47 @@ from datetime import datetime, time
 from fastapi import APIRouter, Depends, Query
 from app.core.response import success
 from app.infrastructure.database.supabase_client import get_supabase
-from app.presentation.dependencies import require_roles
+from app.core.exceptions import AppException, ForbiddenError
+from app.presentation.dependencies import current_user, require_roles
 from app.shared.pagination import pagination_meta
 
 router = APIRouter(prefix="/orders", tags=["Orders"])
+OWNER_EMAIL = "ken.panlilio.cas@gmail.com"
+
+
+def owner_database_client(user: dict):
+    client = get_supabase()
+    if not client:
+        raise AppException("Order management requires a configured database.", 500)
+    try:
+        profile = client.table("users").select("email").eq("id", user["id"]).single().execute().data
+    except Exception as exc:
+        raise ForbiddenError("Only the designated owner can clear orders.") from exc
+    if (profile or {}).get("email", "").casefold() != OWNER_EMAIL:
+        raise ForbiddenError("Only the designated owner can clear orders.")
+    return client
+
+
+def chunks(values: list[str], size: int = 250):
+    for start in range(0, len(values), size):
+        yield values[start : start + size]
+
+
+@router.delete("/all")
+def clear_all_orders(user: dict = Depends(current_user)):
+    """Permanently clear orders and their dependent records for the designated owner only."""
+    client = owner_database_client(user)
+    try:
+        result = client.table("orders").select("id", count="exact").execute()
+        order_ids = [record["id"] for record in (result.data or [])]
+        for order_id_chunk in chunks(order_ids):
+            client.table("promo_usages").delete().in_("order_id", order_id_chunk).execute()
+            client.table("payments").delete().in_("order_id", order_id_chunk).execute()
+            client.table("order_items").delete().in_("order_id", order_id_chunk).execute()
+            client.table("orders").delete().in_("id", order_id_chunk).execute()
+        return success({"deleted_orders": len(order_ids)}, "All orders were permanently cleared.")
+    except Exception as exc:
+        raise AppException("Could not clear all orders. No further changes were made after the failed step.", 500) from exc
 
 
 @router.get("")
