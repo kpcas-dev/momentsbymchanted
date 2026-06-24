@@ -1,0 +1,5 @@
+import { Menu } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Outlet } from 'react-router-dom'
+import { Sidebar } from './Sidebar'
+export function AppLayout() { const [open, setOpen] = useState(false); const [now, setNow] = useState(() => new Date()); useEffect(() => { const timer = setInterval(() => setNow(new Date()), 30_000); return () => clearInterval(timer) }, []); const phTime = new Intl.DateTimeFormat('en-PH', { timeZone: 'Asia/Manila', dateStyle: 'medium', timeStyle: 'short' }).format(now); return <div className="min-h-screen"><Sidebar open={open} setOpen={setOpen}/><div className="lg:pl-72"><header className="sticky top-0 z-30 flex h-16 items-center border-b border-stone-800 bg-ink/85 px-5 backdrop-blur lg:px-8"><button onClick={() => setOpen(true)} className="text-stone-400 lg:hidden"><Menu/></button><div className="ml-auto text-right"><p className="text-xs text-stone-500">PH Time</p><p className="text-sm text-cream">{phTime}</p></div></header><main className="mx-auto max-w-[1600px] p-5 lg:p-8"><Outlet/></main></div></div> }

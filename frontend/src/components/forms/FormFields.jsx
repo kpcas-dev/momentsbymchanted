@@ -1,0 +1,3 @@
+export function FormInput({ label, error, ...props }) { return <label className="block text-sm text-stone-300"><span className="mb-2 block">{label}</span><input className="input" {...props}/>{error && <span className="mt-1 block text-xs text-red-300">{error}</span>}</label> }
+export function FormSelect({ label, children, ...props }) { return <label className="block text-sm text-stone-300"><span className="mb-2 block">{label}</span><select className="input" {...props}>{children}</select></label> }
+export function FormTextarea({ label, ...props }) { return <label className="block text-sm text-stone-300"><span className="mb-2 block">{label}</span><textarea className="input min-h-24" {...props}/></label> }

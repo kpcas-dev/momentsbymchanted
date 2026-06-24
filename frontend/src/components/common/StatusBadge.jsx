@@ -1,0 +1,3 @@
+import clsx from 'clsx'
+const tones = { active: 'bg-emerald-950 text-emerald-300', paid: 'bg-emerald-950 text-emerald-300', completed: 'bg-emerald-950 text-emerald-300', confirmed: 'bg-blue-950 text-blue-300', pending: 'bg-amber-950 text-amber-300', partial: 'bg-amber-950 text-amber-300', open: 'bg-blue-950 text-blue-300', closed: 'bg-stone-800 text-stone-300', overdue: 'bg-red-950 text-red-300', cancelled: 'bg-red-950 text-red-300', rejected: 'bg-red-950 text-red-300' }
+export function StatusBadge({ value }) { const label = String(value ?? 'unknown').replaceAll('_', ' '); return <span className={clsx('rounded-full px-2.5 py-1 text-xs font-medium capitalize', tones[label] ?? 'bg-stone-800 text-stone-300')}>{label}</span> }

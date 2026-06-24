@@ -1,0 +1,2 @@
+import { X } from 'lucide-react'
+export function FormModal({ title, open, onClose, children }) { if (!open) return null; return <div className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4" role="dialog"><div className="surface max-h-[90vh] w-full max-w-xl overflow-y-auto p-6"><div className="mb-5 flex items-center justify-between"><h2 className="text-xl text-cream">{title}</h2><button onClick={onClose} className="text-stone-400 hover:text-cream"><X/></button></div>{children}</div></div> }

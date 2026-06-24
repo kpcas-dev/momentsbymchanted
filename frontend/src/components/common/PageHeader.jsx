@@ -1,0 +1,2 @@
+import { Plus } from 'lucide-react'
+export function PageHeader({ title, description, action, onAction }) { return <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p className="mb-1 text-xs font-semibold uppercase tracking-[.22em] text-gold">Moments by Mchanted</p><h1 className="font-serif text-3xl text-cream">{title}</h1>{description && <p className="mt-2 text-sm text-stone-400">{description}</p>}</div>{action && <button onClick={onAction} className="btn-primary"><Plus size={17}/>{action}</button>}</div> }

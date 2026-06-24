@@ -1,0 +1,2 @@
+import { FormModal } from './FormModal'
+export function ConfirmModal({ open, onClose, onConfirm, title = 'Confirm action', message, danger = false }) { return <FormModal open={open} onClose={onClose} title={title}><p className="text-stone-400">{message}</p><div className="mt-6 flex justify-end gap-3"><button className="btn-secondary" onClick={onClose}>Cancel</button><button className={danger ? 'btn-primary bg-red-800 hover:bg-red-700' : 'btn-primary'} onClick={onConfirm}>Confirm</button></div></FormModal> }

@@ -1,0 +1,2 @@
+import { AmountDisplay } from './AmountDisplay'
+export function StatCard({ label, value, icon: Icon, money = true, note }) { return <article className="surface p-5"><div className="flex items-start justify-between"><div><p className="text-sm text-stone-400">{label}</p><p className="mt-3 text-2xl font-semibold text-cream">{money ? <AmountDisplay value={value}/> : value}</p>{note && <p className="mt-2 text-xs text-stone-500">{note}</p>}</div><span className="rounded-xl bg-wine/20 p-3 text-gold"><Icon size={20}/></span></div></article> }
